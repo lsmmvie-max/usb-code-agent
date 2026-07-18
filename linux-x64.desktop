@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Portable AI Coding Agent (Linux x64)
+Comment=Launch OmniRoute + OpenCode from this USB drive
+Exec=bash -c 'cd "$(dirname "%k")" && bash launch-linux.sh; exec bash'
+Terminal=true
+Icon=utilities-terminal
+Categories=Development;

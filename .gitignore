@@ -1,0 +1,28 @@
+# Bundled runtimes & installs (fetched by setup script, not vendored)
+apps/*/node/
+apps/*/app/
+apps/*/npm-cache/
+
+# Per-arch isolated state (created at runtime)
+apps/*/home/
+apps/*/data/
+apps/*/tmp/
+apps/*/etc/
+
+# Secrets & local state, anywhere
+*.env
+.env
+**/data/.env
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+cookies.txt
+
+# Node
+node_modules/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+System Volume Information/

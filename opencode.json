@@ -1,0 +1,45 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "model": "omniroute/LongCat-2.0",
+
+  "provider": {
+    "omniroute": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OmniRoute (local gateway)",
+      "options": {
+        "baseURL": "http://127.0.0.1:20128/v1",
+        "apiKey": "local-no-auth-required"
+      },
+      "models": {
+        "LongCat-2.0": {
+          "name": "LongCat 2.0 (via OmniRoute, 10M tok free)"
+        },
+        "kr/claude-haiku-4.5": {
+          "name": "Kiro - Claude Haiku 4.5 (via OmniRoute)"
+        },
+        "kr/claude-sonnet-4.5": {
+          "name": "Kiro - Claude Sonnet 4.5 (via OmniRoute)"
+        }
+      }
+      // opencode ONLY accepts models listed above -- it validates
+      // modelID against this "models" object client-side, before ever
+      // forwarding a request to OmniRoute. If you connect a provider
+      // and its model isn't listed here, requests fail with
+      // "Model not found: omniroute/<id>" even though OmniRoute itself
+      // knows about it. After connecting a provider, run
+      // `opencode models` (or curl OmniRoute's own /v1/models) to find
+      // real model IDs, then add each one you want here, and restart
+      // opencode (config is read at startup, not live-reloaded).
+      //
+      // Kiro's routable provider alias inside OmniRoute is "kr", not
+      // "kiro" -- OmniRoute's /v1/models catalog lists display entries
+      // like "kiro/claude-sonnet-5" (owned_by="kiro"), but the actual
+      // routable ID is a different field: "parent": "kr/claude-sonnet-5".
+      // Sending "kiro/..." gets rejected as unrecognized; "kr/..." is
+      // what the router actually accepts. Also: not every listed model
+      // is necessarily live on the upstream provider's backend yet --
+      // verify with a real request before assuming a listed ID works.
+    }
+  }
+}

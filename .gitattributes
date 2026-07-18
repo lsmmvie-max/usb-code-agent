@@ -1,0 +1,20 @@
+# POSIX shell scripts must keep LF line endings on every platform,
+# regardless of a cloning machine's core.autocrlf setting -- a CRLF
+# shebang line ("#!/bin/bash\r") fails to execute on real Linux/macOS
+# with a "bad interpreter" error.
+launch-linux.sh text eol=lf
+launch-mac.command text eol=lf
+
+# Windows batch files need CRLF.
+launch.cmd text eol=crlf
+setup.cmd text eol=crlf
+
+# Everything else: normalize text files, let git pick line endings per
+# platform (no functional sensitivity to CRLF vs LF for these).
+*.md text
+*.json text
+*.desktop text eol=lf
+.gitignore text
+.gitattributes text
+.env.example text
+LICENSE text
